@@ -1,17 +1,9 @@
-import { notFound } from "next/navigation";
-
-// Gallery Page is hashed out for now per project requirements.
-export default function GalleryPage() {
-  notFound();
-}
-
-/*
 import type { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/metadata";
 import { GalleryClient } from "@/components/gallery/GalleryClient";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Gallery — Curated Visual Archive",
+  title: "Gallery - Curated Visual Archive",
   description:
     "Immerse yourself in authentic Kerala Mandi moments, wood-fired culinary craft, and traditional dining spaces at Mandi Manzil.",
   path: "/gallery",
@@ -42,4 +34,3 @@ export default function GalleryPage() {
     </div>
   );
 }
-*/

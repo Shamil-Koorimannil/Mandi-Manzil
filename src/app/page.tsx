@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { CinematicScrollHero } from "@/components/home/CinematicScrollHero";
-import { CinematicMenuScene } from "@/components/home/CinematicMenuScene";
-import { CinematicKitchenScene } from "@/components/home/CinematicKitchenScene";
-import { InteractiveFeastSelector } from "@/components/home/InteractiveFeastSelector";
-import { SleekFinalInvitation } from "@/components/home/SleekFinalInvitation";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, MapPin } from "lucide-react";
+import { PlatterHero } from "@/components/home/PlatterHero";
+import { MenuCollection } from "@/components/menu/MenuCollection";
+import { BRANCHES } from "@/data/branches";
 import { generatePageMetadata } from "@/lib/metadata";
+import styles from "./home.module.css";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "Mandi Manzil | Authentic Wood-Fired Yemeni Mandi in Kerala",
-  description:
-    "Kerala's premier destination for authentic wood-fired Yemeni Mandi. Slow-cooked subterranean clay ovens, cardamom-infused basmati, and shared communal platters across 16 branches.",
+  description: "Kerala's premier destination for authentic wood-fired Yemeni mandi, fragrant basmati and generous shared platters.",
   path: "",
   image: "/images/showcase/top-shot-platter.jpg",
 });
@@ -17,20 +18,35 @@ export const metadata: Metadata = generatePageMetadata({
 export default function HomePage() {
   return (
     <>
-      {/* 01. Cinematic Scroll Story Hero (Scene 01: The Arabian Journey) */}
-      <CinematicScrollHero />
+      <PlatterHero />
+      <MenuCollection preview />
 
-      {/* 02. Cinematic Menu Presentation (Scene 02: The Mandi Menu) */}
-      <CinematicMenuScene />
+      <section className={`site-container ${styles.storySection}`} aria-labelledby="home-story-heading">
+        <div className={styles.storyPhoto}>
+          <Image src="/images/about-banquet-hq.jpg" alt="Mandi served with garlic toum and sauces"
+            fill sizes="(max-width: 760px) 90vw, 55vw" />
+        </div>
+        <div className={styles.storyCopy}>
+          <p className="editorial-kicker">Our Yemeni roots</p>
+          <h2 id="home-story-heading">Slow-cooked over wood fire.</h2>
+          <p>We cook our mandi in clay ovens and serve it over fragrant basmati with garlic toum, salata hara and warm broth. Bring someone to share it with.</p>
+          <Link href="/about-us" className={styles.textLink}>
+            Our story <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
 
-      {/* 03. Cinematic Wood-Fired Kitchen (Scene 03: The Mandi Hearth) */}
-      <CinematicKitchenScene />
-
-      {/* 04. Unlimited Rice Portions & Chef's Special Mandi Picks (8-Dish Grid) */}
-      <InteractiveFeastSelector />
-
-      {/* 05. Minimal Final Communal Invitation */}
-      <SleekFinalInvitation />
+      <section className={styles.visitSection} aria-labelledby="home-visit-heading">
+        <div className={`site-container ${styles.visitContent}`}>
+          <div>
+            <h2 id="home-visit-heading">Find a table near you.</h2>
+            <p>Visit one of our {BRANCHES.length} branches across Kerala.</p>
+          </div>
+          <Link href="/branches" className="btn-primary">
+            <MapPin size={17} aria-hidden="true" /> Find a branch
+          </Link>
+        </div>
+      </section>
     </>
   );
 }

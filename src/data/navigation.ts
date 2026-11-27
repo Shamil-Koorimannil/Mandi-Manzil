@@ -7,6 +7,7 @@ export const MAIN_NAV: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Menu", href: "/menu" },
   { label: "About Us", href: "/about-us" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Branches", href: "/branches" },
   { label: "Contact Us", href: "/contact-us" },
 ];
