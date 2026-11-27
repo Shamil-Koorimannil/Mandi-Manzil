@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { PlatterHero } from "@/components/home/PlatterHero";
-import { MenuCollection } from "@/components/menu/MenuCollection";
+import { PopularMenu } from "@/components/home/PopularMenu";
 import { BRANCHES } from "@/data/branches";
 import { generatePageMetadata } from "@/lib/metadata";
 import styles from "./home.module.css";
@@ -19,22 +19,23 @@ export default function HomePage() {
   return (
     <>
       <PlatterHero />
-      <MenuCollection preview />
 
       <section className={`site-container ${styles.storySection}`} aria-labelledby="home-story-heading">
         <div className={styles.storyPhoto}>
-          <Image src="/images/about-banquet-hq.jpg" alt="Mandi served with garlic toum and sauces"
+          <Image src="/images/dishes/normal mandi full with rice.png" alt="Mandi served with garlic toum and sauces"
             fill sizes="(max-width: 760px) 90vw, 55vw" />
         </div>
         <div className={styles.storyCopy}>
           <p className="editorial-kicker">Our Yemeni roots</p>
           <h2 id="home-story-heading">Slow-cooked over wood fire.</h2>
           <p>We cook our mandi in clay ovens and serve it over fragrant basmati with garlic toum, salata hara and warm broth. Bring someone to share it with.</p>
-          <Link href="/about-us" className={styles.textLink}>
+          <Link href="/about-us" className={styles.storyButton}>
             Our story <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
         </div>
       </section>
+
+      <PopularMenu />
 
       <section className={styles.visitSection} aria-labelledby="home-visit-heading">
         <div className={`site-container ${styles.visitContent}`}>

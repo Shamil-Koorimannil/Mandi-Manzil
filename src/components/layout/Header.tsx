@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Menu, X, Phone, ArrowUpRight } from "lucide-react";
+import { Menu, X, Phone, ArrowUpRight, Search } from "lucide-react";
 import { MAIN_NAV, CONTACT_INFO } from "@/data/navigation";
 
 export function Header() {
@@ -62,7 +62,7 @@ export function Header() {
           <Link
             href="/"
             className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-yellow rounded-full"
-            aria-label="Mandi Manzil — Home"
+            aria-label="Mandi Manzil - Home"
           >
             <div className="relative w-32 h-9 sm:w-36 sm:h-10 transition-opacity duration-200 hover:opacity-90">
               <Image
@@ -105,6 +105,11 @@ export function Header() {
 
           {/* Desktop Header Action */}
           <div className="hidden lg:flex items-center gap-5">
+            {pathname === "/" && (
+              <Link href="/#popular-menu" aria-label="Find a dish" className="p-2 text-zinc-300 hover:text-brand-yellow">
+                <Search size={17} aria-hidden="true" />
+              </Link>
+            )}
             <a
               href={CONTACT_INFO.telLink}
               className="flex items-center gap-2 text-[11px] tracking-wider uppercase font-medium text-zinc-400 hover:text-brand-yellow transition-colors duration-200"
@@ -150,7 +155,7 @@ export function Header() {
               href="/"
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center"
-              aria-label="Mandi Manzil — Home"
+              aria-label="Mandi Manzil - Home"
             >
               <div className="relative w-32 h-9">
                 <Image
