@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/metadata";
 import { BranchFinderClient } from "@/components/branches/BranchFinderClient";
+import styles from "./branches.module.css";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "Branches — 16 Locations in Kerala",
@@ -12,26 +13,38 @@ export const metadata: Metadata = generatePageMetadata({
 
 export default function BranchesPage() {
   return (
-    <div className="pt-28 pb-24 lg:pt-36 lg:pb-32 bg-[#141314] min-h-screen">
-      <div className="site-container">
-        
-        {/* Refined Minimal Introduction */}
-        <div className="max-w-3xl mb-12 lg:mb-14">
-          <div className="flex items-center gap-3 mb-2.5">
-            <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-brand-yellow font-semibold">
-              Statewide Network &bull; 16 Outlets
-            </span>
-            <span className="w-8 h-[1px] bg-brand-yellow/60" />
-          </div>
-          <h1 className="font-philosopher text-4xl sm:text-6xl lg:text-[4.25rem] font-bold text-white tracking-tight leading-[1.06]">
-            16 Locations in Kerala.
-          </h1>
-          <p className="text-base sm:text-lg text-zinc-300 font-light mt-4 leading-relaxed max-w-xl">
-            Locate your nearest Mandi Manzil for traditional majlis dine-in seating, takeaway, and direct local orders.
-          </p>
-        </div>
+    <div className={styles.page}>
+      <svg width="0" height="0" aria-hidden="true" className="absolute">
+        <defs>
+          <filter id="branches-paint-edge" x="-15%" y="-50%" width="130%" height="200%">
+            <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="12" />
+            <feDisplacementMap in="SourceGraphic" scale="41" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+      </svg>
 
-        {/* Location Directory Component */}
+      {/* Introduction */}
+      <header className={styles.hero}>
+        <div className="site-container">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-3 mb-2.5">
+              <span className={`text-[11px] font-mono tracking-[0.2em] uppercase font-semibold ${styles.heroKicker}`}>
+                Statewide Network &bull; 16 Outlets
+              </span>
+              <span className={`w-8 h-[1px] ${styles.heroRule}`} />
+            </div>
+            <h1 className="font-sans text-4xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight leading-[1.06]">
+              16 Locations in Kerala.
+            </h1>
+            <p className={`text-base sm:text-lg font-light mt-4 leading-relaxed max-w-xl ${styles.heroIntro}`}>
+              Locate your nearest Mandi Manzil for traditional majlis dine-in seating, takeaway, and direct local orders.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      {/* Location Directory Component */}
+      <div className="site-container">
         <BranchFinderClient />
       </div>
     </div>
