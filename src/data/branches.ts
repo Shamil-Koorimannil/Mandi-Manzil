@@ -184,9 +184,10 @@ export const BRANCHES: Branch[] = [
     name: "Parippally",
     city: "Parippally",
     district: "Kollam",
-    address: "Parippally, Kollam, Kerala",
+    address: "Near Toll Plaza, Karimthottuva, Parippally, Kollam, Kerala",
+    pincode: "691578",
+    googleMapsUrl: "https://share.google/HwosBXyFlBFciSi24",
     image: "/images/branches/parippally.png",
-    isComingSoon: true,
   },
   {
     id: "bharanikkavu",
