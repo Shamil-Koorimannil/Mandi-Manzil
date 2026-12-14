@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
+import { IntroVideo } from "@/components/home/IntroVideo";
 import { PlatterHero } from "@/components/home/PlatterHero";
 import { PopularMenu } from "@/components/home/PopularMenu";
 import { BRANCHES } from "@/data/branches";
@@ -18,6 +19,7 @@ export const metadata: Metadata = generatePageMetadata({
 export default function HomePage() {
   return (
     <>
+      <IntroVideo />
       <PlatterHero />
 
       <section className={`site-container ${styles.storySection}`} aria-labelledby="home-story-heading">

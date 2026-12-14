@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { DISHES } from "@/data/dishes";
 import styles from "@/app/home.module.css";
@@ -11,10 +11,18 @@ const featuredPlatters = DISHES.filter(({ id }) =>
   ["chicken-mandi", "spicy-mandi", "alfaham-mandi", "mutton-mandi"].includes(id),
 );
 
+const AUTO_ADVANCE_MS = 3000;
+
 export function PlatterHero() {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeDish = featuredPlatters[activeIndex];
   const count = featuredPlatters.length;
+
+  // Auto-advance to the next dish. Keyed on activeIndex so a manual pick restarts the 3 s timer.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setActiveIndex((index) => (index + 1) % count), AUTO_ADVANCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, count]);
 
   return (
     <section className={styles.hero} aria-labelledby="home-hero-heading">
