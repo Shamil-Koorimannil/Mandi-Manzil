@@ -28,8 +28,11 @@ const config: Config = {
         },
       },
       fontFamily: {
-        philosopher: ["var(--font-philosopher)", "Philosopher", "Georgia", "serif"],
-        montserrat: ["var(--font-montserrat)", "Montserrat", "system-ui", "sans-serif"],
+        philosopher: ["var(--font-poppins)"],
+        montserrat: ["var(--font-poppins)"],
+        sans: ["var(--font-poppins)"],
+        serif: ["var(--font-poppins)"],
+        mono: ["var(--font-poppins)"],
       },
       letterSpacing: {
         tightest: "-0.02em",

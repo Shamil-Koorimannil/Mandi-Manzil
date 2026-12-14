@@ -38,6 +38,7 @@ export function PopularMenu() {
                   <Image src={dish.image} alt="" fill sizes="(max-width: 760px) 45vw, 22vw" />
                 </div>
                 <h3>{dish.name}</h3>
+                <p className={styles.popularDescription}>{dish.description}</p>
                 <Link href={`/menu#${dish.id}`} aria-label={`View ${dish.name}`}>View dish</Link>
               </li>
             ))}
