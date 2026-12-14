@@ -111,6 +111,31 @@
 .portions ul { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.05rem; }
 .portions span { display: block; margin-top: .15rem; font-size: .9rem; }
 
+/* Plates spin very slowly while hovered and hold their angle when the pointer leaves. */
+@keyframes featureSpin {
+  from { transform: rotate(-9deg) scale(1.1); }
+  to { transform: rotate(351deg) scale(1.1); }
+}
+
+@keyframes cardSpin {
+  from { transform: rotate(-9deg) scale(1.14); }
+  to { transform: rotate(351deg) scale(1.14); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .featurePhoto img,
+  .cardPhoto img {
+    animation: cardSpin 60s linear infinite paused;
+  }
+
+  .featurePhoto img { animation-name: featureSpin; }
+
+  .featurePhoto:hover img,
+  .cardPhoto:hover img {
+    animation-play-state: running;
+  }
+}
+
 @media (max-width: 850px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .featureGrid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 580px) { .grid { grid-template-columns: minmax(0, 1fr); } }
