@@ -77,28 +77,19 @@ export default function AboutUsPage() {
 
             <div className={`lg:col-span-6 ${styles.storyPhoto}`}>
               <Image
-                src="/images/about-story.jpg"
-                alt="Wood-fired pit preparation spices and rice"
+                src="/images/about/meat-mandi-platter.webp"
+                alt="Meat mandi platter over spiced rice with three dipping sauces"
                 fill
-                sizes="(max-width: 1024px) 85vw, 360px"
+                sizes="(max-width: 1024px) 95vw, 608px"
                 className="object-cover object-center transform transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
               />
             </div>
           </div>
 
           {/* Moment 2: The Communal Hospitality */}
+          {/* Text left, image right: mirrors Moment 1 so the rows alternate. */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <div className={`lg:col-span-6 order-2 lg:order-1 ${styles.storyPhoto}`}>
-              <Image
-                src="/images/gallery/gallery-06.jpg"
-                alt="Traditional shared brass platter at Mandi Manzil"
-                fill
-                sizes="(max-width: 1024px) 85vw, 360px"
-                className="object-cover object-center transform transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
-              />
-            </div>
-
-            <div className="lg:col-span-6 space-y-4 order-1 lg:order-2">
+            <div className="lg:col-span-6 space-y-4">
               <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#765b00] font-mono block">
                 02 &bull; The Spirit of Majlis
               </span>
@@ -111,6 +102,16 @@ export default function AboutUsPage() {
               <p className="text-xs sm:text-sm text-brand-charcoal font-light leading-relaxed">
                 At Mandi Manzil, this principle remains unwavering. Every dine-in guest enjoys unlimited fragrant basmati rice refills, rich bowls of spiced Maraq broth, crushed Salata Hara, and garlic Toum.
               </p>
+            </div>
+
+            <div className={`lg:col-span-6 ${styles.storyPhoto}`}>
+              <Image
+                src="/images/about/chicken-mandi-platter.webp"
+                alt="Glazed chicken mandi with sesame over rice, served with three sauces"
+                fill
+                sizes="(max-width: 1024px) 95vw, 608px"
+                className="object-cover object-center transform transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
+              />
             </div>
           </div>
 

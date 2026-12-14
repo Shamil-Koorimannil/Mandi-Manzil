@@ -58,8 +58,8 @@
 .page h2, .page h3 { color: #254742; }
 .storyPhoto {
   position: relative;
-  width: min(100%, 22rem);
-  aspect-ratio: 4 / 3;
+  width: min(100%, 38rem);
+  aspect-ratio: 3 / 2;
   justify-self: center;
 }
 .storyPhoto img { object-fit: contain; }
