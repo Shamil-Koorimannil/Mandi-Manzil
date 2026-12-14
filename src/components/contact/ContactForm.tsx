@@ -74,7 +74,7 @@ export function ContactForm() {
       {submitSuccess && (
         <div
           role="alert"
-          className="p-4 bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-xs rounded-2xl"
+          className="p-4 bg-[#e3f1ea] border border-[#2f7a5f]/30 text-[#1f5a45] text-xs rounded-2xl"
         >
           {submitSuccess}
         </div>
@@ -83,7 +83,7 @@ export function ContactForm() {
       {submitError && (
         <div
           role="alert"
-          className="p-4 bg-red-950/60 border border-red-500/30 text-red-300 text-xs rounded-2xl"
+          className="p-4 bg-[#fbe7e4] border border-[#b3261e]/30 text-[#8c1d18] text-xs rounded-2xl"
         >
           {submitError}
         </div>
@@ -91,8 +91,8 @@ export function ContactForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="firstName" className="block text-[10px] uppercase tracking-wider text-zinc-300 font-medium mb-1.5 font-mono">
-            First Name <span className="text-brand-yellow">*</span>
+          <label htmlFor="firstName" className="block text-[10px] uppercase tracking-wider text-[#254742]/80 font-semibold mb-1.5 font-mono">
+            First Name <span className="text-[#b3261e]">*</span>
           </label>
           <input
             id="firstName"
@@ -102,20 +102,20 @@ export function ContactForm() {
             value={formData.firstName}
             onChange={handleChange}
             disabled={isSubmitting}
-            className={`w-full bg-[#141314] border rounded-full px-4 py-2.5 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors ${
+            className={`w-full bg-white border rounded-full px-4 py-2.5 text-xs sm:text-sm text-[#254742] placeholder-[#254742]/40 focus:outline-none transition-colors ${
               errors.firstName
-                ? "border-red-500/80 focus:border-red-500"
-                : "border-white/10 focus:border-brand-yellow"
+                ? "border-[#b3261e]/70 focus:border-[#b3261e]"
+                : "border-[#254742]/15 focus:border-[#8b742d]"
             }`}
           />
           {errors.firstName && (
-            <p className="mt-1 text-[11px] text-red-400 font-mono">{errors.firstName}</p>
+            <p className="mt-1 text-[11px] text-[#b3261e] font-mono">{errors.firstName}</p>
           )}
         </div>
 
         <div>
-          <label htmlFor="lastName" className="block text-[10px] uppercase tracking-wider text-zinc-300 font-medium mb-1.5 font-mono">
-            Last Name <span className="text-brand-yellow">*</span>
+          <label htmlFor="lastName" className="block text-[10px] uppercase tracking-wider text-[#254742]/80 font-semibold mb-1.5 font-mono">
+            Last Name <span className="text-[#b3261e]">*</span>
           </label>
           <input
             id="lastName"
@@ -125,21 +125,21 @@ export function ContactForm() {
             value={formData.lastName}
             onChange={handleChange}
             disabled={isSubmitting}
-            className={`w-full bg-[#141314] border rounded-full px-4 py-2.5 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors ${
+            className={`w-full bg-white border rounded-full px-4 py-2.5 text-xs sm:text-sm text-[#254742] placeholder-[#254742]/40 focus:outline-none transition-colors ${
               errors.lastName
-                ? "border-red-500/80 focus:border-red-500"
-                : "border-white/10 focus:border-brand-yellow"
+                ? "border-[#b3261e]/70 focus:border-[#b3261e]"
+                : "border-[#254742]/15 focus:border-[#8b742d]"
             }`}
           />
           {errors.lastName && (
-            <p className="mt-1 text-[11px] text-red-400 font-mono">{errors.lastName}</p>
+            <p className="mt-1 text-[11px] text-[#b3261e] font-mono">{errors.lastName}</p>
           )}
         </div>
       </div>
 
       <div>
-        <label htmlFor="email" className="block text-[10px] uppercase tracking-wider text-zinc-300 font-medium mb-1.5 font-mono">
-          Email Address <span className="text-brand-yellow">*</span>
+        <label htmlFor="email" className="block text-[10px] uppercase tracking-wider text-[#254742]/80 font-semibold mb-1.5 font-mono">
+          Email Address <span className="text-[#b3261e]">*</span>
         </label>
         <input
           id="email"
@@ -149,20 +149,20 @@ export function ContactForm() {
           value={formData.email}
           onChange={handleChange}
           disabled={isSubmitting}
-          className={`w-full bg-[#141314] border rounded-full px-4 py-2.5 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors ${
+          className={`w-full bg-white border rounded-full px-4 py-2.5 text-xs sm:text-sm text-[#254742] placeholder-[#254742]/40 focus:outline-none transition-colors ${
             errors.email
-              ? "border-red-500/80 focus:border-red-500"
-              : "border-white/10 focus:border-brand-yellow"
+              ? "border-[#b3261e]/70 focus:border-[#b3261e]"
+              : "border-[#254742]/15 focus:border-[#8b742d]"
           }`}
         />
         {errors.email && (
-          <p className="mt-1 text-[11px] text-red-400 font-mono">{errors.email}</p>
+          <p className="mt-1 text-[11px] text-[#b3261e] font-mono">{errors.email}</p>
         )}
       </div>
 
       <div>
-        <label htmlFor="message" className="block text-[10px] uppercase tracking-wider text-zinc-300 font-medium mb-1.5 font-mono">
-          Message <span className="text-brand-yellow">*</span>
+        <label htmlFor="message" className="block text-[10px] uppercase tracking-wider text-[#254742]/80 font-semibold mb-1.5 font-mono">
+          Message <span className="text-[#b3261e]">*</span>
         </label>
         <textarea
           id="message"
@@ -173,14 +173,14 @@ export function ContactForm() {
           onChange={handleChange}
           disabled={isSubmitting}
           placeholder="Share your catering requirements, guest numbers, or questions..."
-          className={`w-full bg-[#141314] border rounded-2xl px-4 py-3 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors resize-none ${
+          className={`w-full bg-white border rounded-2xl px-4 py-3 text-xs sm:text-sm text-[#254742] placeholder-[#254742]/40 focus:outline-none transition-colors resize-none ${
             errors.message
-              ? "border-red-500/80 focus:border-red-500"
-              : "border-white/10 focus:border-brand-yellow"
+              ? "border-[#b3261e]/70 focus:border-[#b3261e]"
+              : "border-[#254742]/15 focus:border-[#8b742d]"
           }`}
         />
         {errors.message && (
-          <p className="mt-1 text-[11px] text-red-400 font-mono">{errors.message}</p>
+          <p className="mt-1 text-[11px] text-[#b3261e] font-mono">{errors.message}</p>
         )}
       </div>
 
