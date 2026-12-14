@@ -13,7 +13,7 @@ const featuredPlatters = DISHES.filter(({ id }) =>
 
 const AUTO_ADVANCE_MS = 3000;
 
-export function PlatterHero() {
+export function PlatterHero({ story }: { story: React.ReactNode }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeDish = featuredPlatters[activeIndex];
   const count = featuredPlatters.length;
@@ -25,10 +25,11 @@ export function PlatterHero() {
   }, [activeIndex, count]);
 
   return (
-    <section className={styles.hero} aria-labelledby="home-hero-heading">
+    <section className={styles.hero} aria-labelledby="home-hero-heading" data-home-hero>
       <div className={`site-container ${styles.heroGrid}`}>
-        <div className={styles.heroCopy}>
-          <p className={`editorial-kicker ${styles.heroKicker}`}>Wood-fired Yemeni mandi</p>
+        <div className={styles.copySlot}>
+        <div className={styles.heroCopy} data-hero-copy>
+          <p className={`editorial-kicker ${styles.heroKicker}`}>The Feast Of Arabia</p>
           <h1 id="home-hero-heading" aria-live="polite">{activeDish.name}</h1>
           <p className={styles.heroIntro}>{activeDish.description}</p>
 
@@ -47,7 +48,10 @@ export function PlatterHero() {
           </div>
         </div>
 
-        <div className={styles.platterStage} onPointerMove={(event) => {
+          <div className={styles.storyOverlay} data-story-copy>{story}</div>
+        </div>
+
+        <div className={styles.platterStage} data-platter-stage onPointerMove={(event) => {
           if (event.pointerType !== "mouse") return;
           const bounds = event.currentTarget.getBoundingClientRect();
           event.currentTarget.style.setProperty("--leaf-x", `${((event.clientX - bounds.left) / bounds.width - .5) * 24}px`);

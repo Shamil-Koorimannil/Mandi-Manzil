@@ -1,0 +1,66 @@
+.page {
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(7rem, 12vw, 10rem) 0 clamp(5rem, 9vw, 8rem);
+  background: #f7eed9;
+  color: #254742;
+}
+
+.page > div { position: relative; }
+.page > div > div { position: relative; isolation: isolate; padding-block: clamp(1rem, 3vw, 2.5rem); }
+.page > div > div::before {
+  content: "";
+  position: absolute;
+  inset: -1rem -.65rem;
+  z-index: -1;
+  border-radius: 10% 6% 12% 7% / 3% 5% 6% 4%;
+  background: radial-gradient(ellipse at 78% 14%, #fff8e8, #f2e4ca 75%);
+  filter: url("#about-paint-edge");
+  opacity: .9;
+  pointer-events: none;
+}
+.page > div > div:nth-of-type(even)::before {
+  background: radial-gradient(ellipse at 20% 35%, #f6e5c8, #faf1df 75%);
+}
+
+.hero { display: grid; align-items: center; gap: clamp(1.35rem, 4vw, 4rem); }
+.heroCopy { padding-inline: clamp(.25rem, 2vw, 1.5rem); }
+.heroPhoto { position: relative; min-width: 0; aspect-ratio: 1.18; }
+.heroPhoto img { object-fit: contain; filter: drop-shadow(0 18px 21px #102b2780); }
+.heroPhoto:hover img { transform: scale(1.025); }
+
+.page a:global(.btn-secondary) { color: #254742; border-color: #8b742d; }
+.page a:global(.btn-secondary):hover { background: var(--color-yellow); }
+
+@media (min-width: 720px) {
+  .page > div > div::before { inset-inline: -1.5rem; }
+}
+@media (min-width: 901px) {
+  .hero { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
+}
+@media (min-width: 1024px) {
+  .firstStory > div:first-child { order: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroPhoto img { transition: none; }
+  .heroPhoto:hover img { transform: none; }
+}
+
+.page > div > .hero { color: #fff3da; padding-block: clamp(2rem, 6vw, 5rem); }
+.page > div > .hero::before {
+  inset: -9rem -100vw -1rem;
+  border-radius: 0 0 49% 45% / 0 0 13% 11%;
+  opacity: 1;
+  background: radial-gradient(ellipse at 58% 28%, #658b81, #345c54 62%, #23453f);
+}
+.heroCopy h1, .heroCopy p { color: #fff3da; }
+.heroCopy span:first-child { color: #f8d98e; }
+.page h2, .page h3 { color: #254742; }
+.storyPhoto {
+  position: relative;
+  width: min(100%, 22rem);
+  aspect-ratio: 4 / 3;
+  justify-self: center;
+}
+.storyPhoto img { object-fit: contain; }
+.firstStory h2, .firstStory + div h2 { font-size: clamp(1.65rem, 3vw, 2.6rem); }

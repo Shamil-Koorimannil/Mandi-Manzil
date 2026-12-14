@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { HomeScrollMotion } from "@/components/home/HomeScrollMotion";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { IntroVideo } from "@/components/home/IntroVideo";
@@ -19,14 +19,9 @@ export const metadata: Metadata = generatePageMetadata({
 export default function HomePage() {
   return (
     <>
-      <IntroVideo />
-      <PlatterHero />
-
-      <section className={`site-container ${styles.storySection}`} aria-labelledby="home-story-heading">
-        <div className={styles.storyPhoto}>
-          <Image src="/images/dishes/normal mandi full with rice.png" alt="Mandi served with garlic toum and sauces"
-            fill sizes="(max-width: 760px) 90vw, 55vw" />
-        </div>
+    <IntroVideo />
+    <HomeScrollMotion>
+      <PlatterHero story={
         <div className={styles.storyCopy}>
           <p className="editorial-kicker">Our Yemeni roots</p>
           <h2 id="home-story-heading">Slow-cooked over wood fire.</h2>
@@ -35,7 +30,7 @@ export default function HomePage() {
             Our story <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
         </div>
-      </section>
+      } />
 
       <PopularMenu />
 
@@ -48,8 +43,10 @@ export default function HomePage() {
           <Link href="/branches" className="btn-primary">
             <MapPin size={17} aria-hidden="true" /> Find a branch
           </Link>
+          <a href="#home-top" className={styles.textLink}>Back to top</a>
         </div>
       </section>
+    </HomeScrollMotion>
     </>
   );
 }

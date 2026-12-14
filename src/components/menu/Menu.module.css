@@ -1,10 +1,10 @@
 .menu {
-  background: #fffcf7;
-  color: #30261d;
+  background: var(--color-white);
+  color: var(--color-charcoal-dark);
 }
 
 .feature {
-  background: #f1ebe2;
+  background: #fff4cc;
   border-radius: 0 0 6% 6% / 0 0 8% 8%;
 }
 
@@ -24,7 +24,7 @@
 .featurePhoto img,
 .cardPhoto img {
   object-fit: contain;
-  filter: drop-shadow(0 16px 16px #39291c40);
+  filter: drop-shadow(0 16px 16px #14131440);
 }
 
 .featurePhoto img { transform: rotate(-9deg) scale(1.1); }
@@ -40,15 +40,15 @@
 
 .featureTitle em {
   display: block;
-  font-family: Georgia, serif;
+  font-family: var(--font-poppins);
   font-weight: 400;
-  color: #655027;
+  color: #765b00;
   font-size: .77em;
 }
 
 .featureDescription {
   max-width: 40ch;
-  background: #e6d8b4;
+  background: #ffeb9c;
   border-radius: 1.25rem;
   padding: 1rem 1.2rem;
   font-size: .94rem;
@@ -60,17 +60,17 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  border: 1px solid #30261d;
+  border: 1px solid var(--color-charcoal-dark);
   border-radius: 999px;
   padding: .55rem 1rem;
-  background: #30261d;
-  color: #fffaf2;
+  background: var(--color-charcoal-dark);
+  color: var(--color-white);
   font-size: .8rem;
   font-weight: 700;
 }
 
-.outline { background: transparent; color: #30261d; }
-.button:hover, .dishLink:hover { background: #fccb1c; color: #30261d; }
+.outline { background: transparent; color: var(--color-charcoal-dark); }
+.button:hover, .dishLink:hover { background: var(--color-yellow); color: var(--color-charcoal-dark); }
 .collection { padding-block: clamp(2.5rem, 7vw, 6rem); scroll-margin-top: 6rem; }
 .collectionTitle, .portions h2 { font-size: clamp(2rem, 4vw, 3.8rem); line-height: 1; }
 .grid {
@@ -87,12 +87,12 @@
   align-items: flex-start;
   padding: 0 1.35rem 1.4rem;
   border-radius: 1.1rem;
-  background: #d6d9a5;
+  background: #fff4cc;
   scroll-margin-top: 9rem;
 }
 
-.card:nth-child(3n+2) { background: #f7c66c; }
-.card:nth-child(3n) { background: #e6b8a1; }
+.card:nth-child(3n+2) { background: #ffe58a; }
+.card:nth-child(3n) { background: #fff9e6; }
 .cardPhoto {
   position: relative;
   width: 100%;
@@ -106,7 +106,7 @@
 .card p { margin-block: .65rem 0; font-size: .9rem; line-height: 1.55; }
 .card .servings { margin-top: auto; padding-top: .85rem; font-size: .78rem; font-weight: 700; }
 .dishLink { margin-top: .75rem; }
-.portions { margin-top: 3.8rem; border-top: 1px solid #d9cbb8; padding-top: 2rem; }
+.portions { margin-top: 3.8rem; border-top: 1px solid #d9cb9f; padding-top: 2rem; }
 .portions p { margin-top: .6rem; }
 .portions ul { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.05rem; }
 .portions span { display: block; margin-top: .15rem; font-size: .9rem; }

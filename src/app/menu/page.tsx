@@ -11,7 +11,7 @@ export const metadata: Metadata = generatePageMetadata({
 
 export default function MenuPage() {
   return (
-    <div className="pt-20 bg-[#f1ebe2]">
+    <div className="pt-20 bg-[#fff4cc]">
       <MenuCollection />
     </div>
   );
