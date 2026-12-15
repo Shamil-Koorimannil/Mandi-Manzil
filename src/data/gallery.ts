@@ -8,6 +8,13 @@ export interface GalleryItem {
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
+    id: "gal-10",
+    src: "/images/gallery/gallery-10.jpg",
+    alt: "Large round mandi platter with assorted grilled meats over rice, surrounded by fresh juices, salads and dips",
+    caption: "The Grand Sharing Platter",
+    category: "food",
+  },
+  {
     id: "gal-1",
     src: "/images/gallery/gallery-01.jpg",
     alt: "Signature Chicken Mandi platter served with authentic Yemeni chutneys",
