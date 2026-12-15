@@ -24,8 +24,8 @@ export default function HomePage() {
       <PlatterHero story={
         <div className={styles.storyCopy}>
           <p className="editorial-kicker">Our Yemeni roots</p>
-          <h2 id="home-story-heading">Slow-cooked over wood fire.</h2>
-          <p>We cook our mandi in clay ovens and serve it over fragrant basmati with garlic toum, salata hara and warm broth. Bring someone to share it with.</p>
+          <h2 id="home-story-heading">Unlimited rice.</h2>
+          <p>Every mandi comes with unlimited rice. Ask for more any time; your plate never runs empty.</p>
           <Link href="/about-us" className={styles.storyButton}>
             Our story <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
