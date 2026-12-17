@@ -36,27 +36,27 @@ export const CORE_TEAM: TeamMember[] = [
   {
     name: "Razaq",
     role: "Managing Partner",
-    image: "/images/team/razaq.png",
+    image: "/images/team/razaq-portrait.webp",
   },
   {
     name: "Muneer",
     role: "Managing Partner",
-    image: "/images/team/muneer.png",
+    image: "/images/team/muneer-portrait.webp",
   },
   {
     name: "Munavvar",
     role: "Managing Partner",
-    image: "/images/team/munavvar.jpg",
+    image: "/images/team/munavvar-portrait.webp",
   },
   {
     name: "Ajmal",
     role: "Managing Partner",
-    image: "/images/team/ajmal.png",
+    image: "/images/team/ajmal-portrait.webp",
   },
   {
     name: "Mishab",
     role: "Managing Partner",
-    image: "/images/team/mishab.png",
+    image: "/images/team/mishab-portrait.webp",
   },
 ];
 

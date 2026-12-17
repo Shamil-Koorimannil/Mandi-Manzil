@@ -1,4 +1,7 @@
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; max-width: 100rem; margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; max-width: 100rem; margin-inline: auto; align-items: start; padding-block: 3rem; }
+.column { display: grid; gap: 1rem; will-change: transform; }
+/* The middle column starts lower, so the columns read as staggered. */
+.column:nth-child(2) { margin-top: 4rem; }
 .tile {
   display: block;
   position: relative;
@@ -24,8 +27,9 @@
 .previous { left: .6rem; }
 .next { right: .6rem; }
 .slide { animation: appear .22s ease both; }
-.slide div { position: relative; height: min(65dvh, 40rem); }
+.slide div { position: relative; display: grid; place-items: center; height: min(65dvh, 40rem); }
 .slide img { object-fit: contain; }
+.slidePhoto { view-transition-name: gallery-photo; width: auto; height: 100%; max-width: calc(100% - 7rem); object-fit: contain; border-radius: .75rem; }
 @keyframes appear { from { opacity: 0; transform: translateY(7px); } }
-@media (max-width: 767px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; } .tile { border-radius: .9rem; } }
+@media (max-width: 767px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; } .column { gap: .6rem; } .column:nth-child(2) { margin-top: 2.5rem; } .tile { border-radius: .9rem; } }
 @media (prefers-reduced-motion: reduce) { .tile, .tile img, .slide { animation: none; transition: none; } .tile:hover, .tile:hover img { translate: none; scale: none; } }

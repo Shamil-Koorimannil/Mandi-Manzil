@@ -154,13 +154,13 @@ export default function AboutUsPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6">
             {CORE_TEAM.map((member) => (
               <div key={member.name} className="space-y-3 group text-center">
-                <div className="relative aspect-square rounded-2xl overflow-hidden border border-black/10 bg-[#fff0bd] group-hover:border-brand-yellow/40 transition-colors">
+                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-black/10 bg-[#fff0bd] group-hover:border-brand-yellow/40 transition-colors">
                   <Image
                     src={member.image}
                     alt={member.name}
                     fill
                     sizes="(max-width: 640px) 50vw, 20vw"
-                    className="object-cover object-top filter grayscale group-hover:grayscale-0 transition-all duration-500"
+                    className="object-cover object-[50%_22%] filter grayscale group-hover:grayscale-0 transition-all duration-500"
                   />
                 </div>
                 <div>

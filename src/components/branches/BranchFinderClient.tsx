@@ -1,13 +1,55 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { Flip } from "gsap/Flip";
 import { Search, MapPin, Phone, Navigation, X } from "lucide-react";
 import { BRANCHES } from "@/data/branches";
 import { CONTACT_INFO } from "@/data/navigation";
+import { BranchMap } from "./BranchMap";
+
+gsap.registerPlugin(Flip);
 
 export function BranchFinderClient() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [activeBranch, setActiveBranch] = useState<string | null>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const flipState = useRef<Flip.FlipState | null>(null);
+
+  /** Remember where every card is before the list changes, so they can glide to their new places. */
+  const updateQuery = (query: string) => {
+    const cards = grid.current?.querySelectorAll("[data-branch-card]");
+    if (cards?.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      flipState.current = Flip.getState(cards);
+    }
+    setSearchQuery(query);
+  };
+
+  useLayoutEffect(() => {
+    const state = flipState.current;
+    flipState.current = null;
+    if (!state || !grid.current) return;
+    Flip.from(state, {
+      targets: grid.current.querySelectorAll("[data-branch-card]"),
+      duration: .55,
+      ease: "power3.inOut",
+      stagger: .02,
+      onEnter: (cards) => gsap.fromTo(cards, { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .45, ease: "power2.out", stagger: .03 }),
+    });
+  }, [searchQuery]);
+
+  /** Pin clicked: bring its card into view and make it glow briefly. */
+  const showBranch = (id: string) => {
+    if (!filteredBranches.some((branch) => branch.id === id)) updateQuery("");
+    requestAnimationFrame(() => {
+      const card = document.getElementById(`branch-${id}`);
+      if (!card) return;
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.dataset.flash = "true";
+      window.setTimeout(() => { delete card.dataset.flash; }, 1600);
+    });
+  };
 
   const filteredBranches = BRANCHES.filter((branch) => {
     const query = searchQuery.toLowerCase().trim();
@@ -32,14 +74,14 @@ export function BranchFinderClient() {
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => updateQuery(e.target.value)}
               placeholder="Search by branch name, locality, city, or landmark..."
               className="w-full bg-white border border-[#254742]/15 rounded-full pl-11 pr-10 py-3 text-xs sm:text-sm text-[#254742] placeholder-[#254742]/45 focus:outline-none focus:border-[#8b742d] transition-colors"
             />
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery("")}
+                onClick={() => updateQuery("")}
                 className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#254742]/60 hover:text-[#254742] transition-colors"
                 aria-label="Clear search"
               >
@@ -54,16 +96,35 @@ export function BranchFinderClient() {
         </div>
       </div>
 
-      {/* 2. Unified Branches Grid */}
+      {/* 2. Map of Kerala beside the branch cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <aside className="lg:col-span-4 lg:sticky lg:top-24 p-5 sm:p-6 rounded-3xl bg-[#fff8e8] border border-[#254742]/10">
+        <span className="text-[10px] font-mono uppercase tracking-widest text-[#765b00] font-bold block mb-1">Across Kerala</span>
+        <p className="font-sans text-xl font-bold text-[#254742] mb-4">{BRANCHES.length} kitchens, one recipe.</p>
+        <BranchMap
+          branches={BRANCHES}
+          visible={new Set(filteredBranches.map((branch) => branch.id))}
+          active={activeBranch}
+          onActive={setActiveBranch}
+          onSelect={showBranch}
+        />
+      </aside>
+
+      <div className="lg:col-span-8">
       {filteredBranches.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        <div ref={grid} className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
           {filteredBranches.map((branch) => {
             const isComingSoon = branch.isComingSoon;
 
             return (
               <article
                 key={branch.id}
-                className={`p-5 sm:p-6 rounded-2xl border flex flex-col justify-between transition-[border-color,box-shadow] duration-200 ${
+                id={`branch-${branch.id}`}
+                data-branch-card
+                data-flip-id={branch.id}
+                onPointerEnter={() => setActiveBranch(branch.id)}
+                onPointerLeave={() => setActiveBranch(null)}
+                className={`scroll-mt-28 data-[flash=true]:ring-4 data-[flash=true]:ring-[#f8d98e] p-5 sm:p-6 rounded-2xl border flex flex-col justify-between transition-[border-color,box-shadow] duration-200 ${
                   isComingSoon
                     ? "bg-[#f2e4ca] border-[#254742]/10 opacity-80"
                     : "bg-[#fff8e8] border-[#254742]/10 hover:border-[#8b742d]/50 hover:shadow-[0_16px_36px_-22px_#254742]"
@@ -164,7 +225,7 @@ export function BranchFinderClient() {
           <div className="pt-2">
             <button
               type="button"
-              onClick={() => setSearchQuery("")}
+              onClick={() => updateQuery("")}
               className="btn-secondary text-xs"
             >
               Clear Search
@@ -172,6 +233,8 @@ export function BranchFinderClient() {
           </div>
         </div>
       )}
+      </div>
+      </div>
 
       {/* 3. Central Customer Care Strip */}
       <div className="p-6 sm:p-8 rounded-3xl bg-[#fff0bd] border border-black/10 flex flex-col sm:flex-row items-center justify-between gap-5 text-sm">

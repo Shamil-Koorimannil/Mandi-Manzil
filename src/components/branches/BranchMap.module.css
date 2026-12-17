@@ -1,0 +1,50 @@
+.map { position: relative; }
+.map svg { display: block; width: 100%; max-height: min(68vh, 36rem); overflow: visible; }
+
+.land { fill: #e9dcc0; stroke: none; }
+.coast {
+  fill: none;
+  stroke: #254742;
+  stroke-width: .9;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.map[data-shown="true"] .coast { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s cubic-bezier(.65, 0, .35, 1); }
+
+.label { opacity: 0; }
+.map[data-shown="true"] .label { opacity: 1; transition: opacity .6s ease 1.2s; }
+.label line { stroke: #8b742d; stroke-width: .35; stroke-dasharray: 1 1; }
+.label text { fill: #254742; font-size: 6px; font-weight: 600; letter-spacing: .02em; }
+.label tspan { fill: #765b00; font-weight: 700; }
+
+.pin { cursor: pointer; outline: none; }
+.drop { opacity: 0; transform: translateY(-26px); }
+.map[data-shown="true"] .drop {
+  opacity: 1;
+  transform: none;
+  transition: transform .7s cubic-bezier(.34, 1.56, .64, 1) calc(var(--delay) + 900ms), opacity .25s ease calc(var(--delay) + 900ms);
+}
+.hit { fill: transparent; }
+.dot { fill: #c8954a; stroke: #fff8e8; stroke-width: .9; transition: fill .2s ease, r .2s ease; }
+.pin[data-soon="true"] .dot { fill: #fff8e8; stroke: #8b742d; stroke-dasharray: 1.2 .8; }
+.pulse { fill: none; stroke: #c8954a; stroke-width: .8; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.pin[data-active="true"] .dot, .pin:focus-visible .dot { fill: #254742; r: 2.9; }
+.pin[data-active="true"] .pulse, .pin:focus-visible .pulse { animation: pulse 1.2s ease-out infinite; }
+.pin[data-dim="true"] { opacity: .22; transition: opacity .3s ease; }
+@keyframes pulse { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(3.4); } }
+
+.caption { margin-top: .75rem; min-height: 1.5em; text-align: center; font-size: .8rem; color: #254742b3; }
+.caption strong { color: #254742; }
+
+@media (prefers-reduced-motion: reduce) {
+  .coast { stroke-dashoffset: 0; }
+  .label, .drop { opacity: 1; transform: none; }
+  .map[data-shown] :is(.coast, .label, .drop) { transition: none; }
+  .pin[data-active="true"] .pulse { animation: none; opacity: .6; transform: scale(2); }
+}
+
+/* On phones the map sits above the cards, so keep it compact. */
+@media (max-width: 1023px) {
+  .map svg { max-height: min(44vh, 22rem); }
+}

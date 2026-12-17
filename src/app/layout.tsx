@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { CustomCursor } from "@/components/motion/CustomCursor";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { RESTAURANT_SCHEMA } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -58,6 +59,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-[#0C0B0C] text-[#EDECEE] selection:bg-[#FCCB1C] selection:text-[#141314]">
         <CustomCursor />
+        <PageTransition />
         <SmoothScroll>
           <Header />
           <main className="flex-grow">{children}</main>
