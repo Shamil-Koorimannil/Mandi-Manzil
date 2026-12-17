@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { HomeScrollMotion } from "@/components/home/HomeScrollMotion";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import { IntroVideo } from "@/components/home/IntroVideo";
+// Previous video intro, kept on purpose. To restore it, uncomment this import and <IntroVideo /> below.
+// import { IntroVideo } from "@/components/home/IntroVideo";
+import { FeastIntro } from "@/components/home/feast/FeastIntro";
 import { PlatterHero } from "@/components/home/PlatterHero";
 import { PopularMenu } from "@/components/home/PopularMenu";
 import { BRANCHES } from "@/data/branches";
@@ -19,7 +21,8 @@ export const metadata: Metadata = generatePageMetadata({
 export default function HomePage() {
   return (
     <>
-    <IntroVideo />
+    {/* <IntroVideo /> */}
+    <FeastIntro />
     <HomeScrollMotion>
       <PlatterHero story={
         <div className={styles.storyCopy}>

@@ -56,9 +56,13 @@ export function PlatterHero({ story }: { story: React.ReactNode }) {
           const bounds = event.currentTarget.getBoundingClientRect();
           event.currentTarget.style.setProperty("--leaf-x", `${((event.clientX - bounds.left) / bounds.width - .5) * 24}px`);
           event.currentTarget.style.setProperty("--leaf-y", `${((event.clientY - bounds.top) / bounds.height - .5) * 20}px`);
+          event.currentTarget.style.setProperty("--tilt-y", `${((event.clientX - bounds.left) / bounds.width - .5) * 16}deg`);
+          event.currentTarget.style.setProperty("--tilt-x", `${(.5 - (event.clientY - bounds.top) / bounds.height) * 16}deg`);
         }} onPointerLeave={(event) => {
           event.currentTarget.style.removeProperty("--leaf-x");
           event.currentTarget.style.removeProperty("--leaf-y");
+          event.currentTarget.style.removeProperty("--tilt-x");
+          event.currentTarget.style.removeProperty("--tilt-y");
         }}>
           <div className={styles.platterAccents} aria-hidden="true"><span /><span /><span /></div>
           <div className={styles.orbitTrack} role="group" aria-label="Choose a featured mandi">
