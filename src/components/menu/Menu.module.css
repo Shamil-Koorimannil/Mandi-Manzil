@@ -5,6 +5,7 @@
 
 .feature {
   background: #fff4cc;
+  overflow-x: clip;
   border-radius: 0 0 6% 6% / 0 0 8% 8%;
 }
 
@@ -137,5 +138,8 @@
 }
 
 @media (max-width: 850px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .featureGrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .featureGrid { grid-template-columns: minmax(0, 1fr); }
+  .featurePhoto img { transform: rotate(-9deg) scale(.96); }
+}
 @media (max-width: 580px) { .grid { grid-template-columns: minmax(0, 1fr); } }

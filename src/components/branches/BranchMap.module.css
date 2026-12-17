@@ -46,5 +46,7 @@
 
 /* On phones the map sits above the cards, so keep it compact. */
 @media (max-width: 1023px) {
-  .map svg { max-height: min(44vh, 22rem); }
+  .map svg { max-height: min(58vh, 30rem); }
+  .label text { font-size: 7.5px; }
+  .hit { r: 6.5; }
 }
