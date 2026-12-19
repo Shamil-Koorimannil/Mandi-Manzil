@@ -3,8 +3,10 @@
 .stage {
   position: sticky;
   top: 0;
+  /* Large viewport height: when the phone hides its address bar the stage still fills the screen,
+     and the canvas never has to resize mid-scroll. */
   height: 100vh;
-  height: 100svh;
+  height: 100lvh;
   overflow: hidden;
   isolation: isolate;
   background: radial-gradient(ellipse at 50% 42%, #3f6b61, #23453f 48%, #0f2421);
@@ -36,6 +38,9 @@
 .side .title { font-size: clamp(2.6rem, 5.6vw, 5.5rem); line-height: .98; }
 .side .copy { margin-top: 1.25rem; max-width: 30ch; line-height: 1.65; color: #fff3dad9; }
 
+/* The controls follow the visible screen edge as the address bar shows and hides. */
+.ui { position: absolute; inset: 0 0 auto; z-index: 2; height: 100vh; height: 100dvh; pointer-events: none; }
+.skip { pointer-events: auto; }
 .hint, .skip { position: absolute; z-index: 2; bottom: max(1.6rem, env(safe-area-inset-bottom)); font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
 .hint { text-shadow: 0 0 10px #0f2421, 0 0 10px #0f2421; left: 50%; translate: -50% 0; display: grid; justify-items: center; gap: .6rem; opacity: calc(1 - var(--p, 0) * 14); pointer-events: none; }
 .hint i { display: block; width: 1px; height: 2.4rem; background: linear-gradient(#f8d98e, #f8d98e00); transform-origin: top; animation: drip 2s ease-in-out infinite; }

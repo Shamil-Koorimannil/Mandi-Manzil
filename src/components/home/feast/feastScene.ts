@@ -212,7 +212,7 @@ void main() { float d = length(gl_PointCoord - .5); gl_FragColor = vec4(1., .72,
 export async function createFeastScene(canvas: HTMLCanvasElement): Promise<FeastScene> {
   const small = window.innerWidth <= 760;
   const renderer = new WebGLRenderer({
-    canvas, alpha: true, antialias: window.devicePixelRatio < 2, powerPreference: "high-performance",
+    canvas, alpha: true, antialias: !small && window.devicePixelRatio < 2, powerPreference: "high-performance",
   });
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -233,9 +233,9 @@ export async function createFeastScene(canvas: HTMLCanvasElement): Promise<Feast
   rim.position.set(-6, 2, -5);
   scene.add(key, rim);
 
-  const grains = createGrains(small ? 6500 : 15000);
+  const grains = createGrains(small ? 4200 : 15000);
   scene.add(grains.mesh);
-  const embers = createEmbers(small ? 50 : 110);
+  const embers = createEmbers(small ? 36 : 110);
   scene.add(embers.points);
 
   // Tray, rice bed and photo move together.
@@ -291,7 +291,9 @@ totalEmissiveRadiance += vec3(1., .5, .1) * (1. - smoothstep(0., .07, edge)) * 1
   });
 
   // Resolution adapts: start sharp, step down if the device cannot hold the frame rate.
-  let ratio = Math.min(window.devicePixelRatio, 1.75);
+  // Phones: high-density screens are already sharp at 1.3x, and fill rate is the main cost.
+  let ratio = Math.min(window.devicePixelRatio, small ? 1.3 : 1.75);
+  const minRatio = small ? 1 : .8;
   let width = 0, height = 0;
   const resize = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -317,8 +319,8 @@ totalEmissiveRadiance += vec3(1., .5, .1) * (1. - smoothstep(0., .07, edge)) * 1
     const average = spent / frames;
     frames = spent = 0;
     if (average < 1 / 42) return;
-    if (ratio > .8) {
-      ratio = Math.max(.8, ratio * .8);
+    if (ratio > minRatio) {
+      ratio = Math.max(minRatio, ratio * .8);
       width = 0;
       resize();
     } else if (grains.geometry.instanceCount > grains.count * .4) {

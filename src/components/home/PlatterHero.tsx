@@ -78,8 +78,7 @@ export function PlatterHero({ story }: { story: React.ReactNode }) {
                   aria-pressed={slot === 0}
                   onClick={() => setActiveIndex(index)}
                 >
-                  <Image src={dish.image} alt="" fill priority={index === 0}
-                    loading={index === 0 ? undefined : "eager"}
+                  <Image src={dish.image} alt="" fill loading="eager" fetchPriority="low"
                     sizes="(max-width: 760px) 70vw, 45vw" />
                 </button>
               );

@@ -16,7 +16,7 @@
   --color-black: #000000;
   --color-text-body: #EDECEE;
   --color-text-muted: #9E9C9E;
-  --font-poppins: 'Poppins', system-ui, sans-serif;
+  --font-poppins: var(--font-poppins-src), 'Poppins', system-ui, sans-serif;
 
 }
 

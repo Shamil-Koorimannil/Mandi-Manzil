@@ -41,7 +41,7 @@
 
 .featureTitle em {
   display: block;
-  font-family: var(--font-poppins);
+  font-family: var(--font-poppins-italic), var(--font-poppins);
   font-weight: 400;
   color: #765b00;
   font-size: .77em;

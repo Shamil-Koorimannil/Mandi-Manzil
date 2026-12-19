@@ -1,3 +1,6 @@
+/* Behind the home sections: the menu's clip reveal shows this instead of the black page. */
+.scrollRoot { background: #f4f2ee; }
+
 .hero {
   overflow: clip;
   padding: clamp(6.25rem, 9vw, 8rem) clamp(.75rem, 4vw, 4rem) clamp(1.5rem, 4vw, 4rem);

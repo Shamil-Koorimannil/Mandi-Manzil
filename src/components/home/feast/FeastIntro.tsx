@@ -160,9 +160,11 @@ export function FeastIntro() {
           <p className={styles.copy}>Pull up a seat, reach in and share.</p>
         </div>
 
-        <p className={styles.hint} aria-hidden="true">Scroll<i /></p>
-        <a href="#home-top" className={styles.skip}>Skip intro</a>
-        <span className={styles.progress} aria-hidden="true" />
+        <div className={styles.ui}>
+          <p className={styles.hint} aria-hidden="true">Scroll<i /></p>
+          <a href="#home-top" className={styles.skip}>Skip intro</a>
+          <span className={styles.progress} aria-hidden="true" />
+        </div>
       </div>
     </section>
   );

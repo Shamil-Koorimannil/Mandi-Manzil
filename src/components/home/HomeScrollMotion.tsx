@@ -44,8 +44,9 @@ export function HomeScrollMotion({ children }: { children: ReactNode }) {
         scrollTrigger: { trigger: menu, start: "top bottom", end: "top 55%", scrub: true },
       });
 
+      // A fixed-size reveal: a percentage of the tall phone menu left a large blank strip.
       gsap.from(menu, {
-        clipPath: "inset(9% 0 0)",
+        clipPath: "inset(72px 0px 0px)",
         scrollTrigger: { trigger: menu, start: "top bottom", end: "top 45%", scrub: true },
       });
 
@@ -76,5 +77,5 @@ export function HomeScrollMotion({ children }: { children: ReactNode }) {
     return () => media.revert();
   }, []);
 
-  return <div id="home-top" ref={root}>{children}</div>;
+  return <div id="home-top" ref={root} className={styles.scrollRoot}>{children}</div>;
 }
