@@ -143,3 +143,12 @@
   .featurePhoto img { transform: rotate(-9deg) scale(.96); }
 }
 @media (max-width: 580px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Phones: the opening dish fills the whole screen (5rem header space sits above it). */
+@media (max-width: 760px) {
+  .feature:first-child .featureGrid {
+    min-height: calc(100vh - 3rem);
+    min-height: calc(100lvh - 3rem);
+    align-content: center;
+  }
+}

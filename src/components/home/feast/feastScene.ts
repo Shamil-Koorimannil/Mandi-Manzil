@@ -10,6 +10,8 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 export interface FeastScene {
   render(progress: number, time: number, delta: number): void;
   setPointer(x: number, y: number): void;
+  /** Finger lifted: the grains drift back into place. */
+  releasePointer(): void;
   dispose(): void;
 }
 
@@ -67,7 +69,7 @@ function createGrains(count: number) {
 
   const uniforms = {
     uTime: { value: 0 }, uPour: { value: 0 }, uReveal: { value: 0 }, uEnter: { value: 0 },
-    uPointer: { value: new Vector3(99, 99, 0) }, uDepth: { value: 9 },
+    uPointer: { value: new Vector3(99, 99, 0) }, uDepth: { value: 9 }, uPush: { value: 0 },
   };
   const material = new MeshStandardMaterial({ color: 0xffffff, roughness: .52, envMapIntensity: .75 });
   material.onBeforeCompile = (shader) => {
@@ -75,7 +77,7 @@ function createGrains(count: number) {
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", `#include <common>
 attribute vec4 aSeed; attribute vec3 aTarget;
-uniform float uTime, uPour, uReveal, uEnter, uDepth; uniform vec3 uPointer;
+uniform float uTime, uPour, uReveal, uEnter, uDepth, uPush; uniform vec3 uPointer;
 varying vec3 vTint;
 ${NOISE}
 mat3 rotX(float a) { float c = cos(a), s = sin(a); return mat3(1,0,0, 0,c,s, 0,-s,c); }
@@ -89,7 +91,7 @@ vec3 swarm = vec3(cos(ringA) * ringR, (aSeed.z - .5) * (1.2 + aSeed.y * 5.) + si
 swarm = rotZ(-.32) * rotX(1.02) * swarm;
 swarm *= mix(1.7, 1., uEnter);
 vec3 away = swarm - uPointer; away.z *= .35;
-swarm += normalize(away + .0001) * exp(-dot(away, away) * .9) * .85;
+swarm += normalize(away + .0001) * exp(-dot(away, away) * .9) * .85 * uPush;
 
 /* Each grain leaves on its own beat, gathers above the tray, then drops. */
 float start = aSeed.w * .58;
@@ -310,7 +312,7 @@ totalEmissiveRadiance += vec3(1., .5, .1) * (1. - smoothstep(0., .07, edge)) * 1
   resize();
 
   const pointer = new Vector2(), eased = new Vector2(), ray = new Vector3(), look = new Vector3();
-  let pointerSeen = false, enter = 0, frames = 0, spent = 0;
+  let pointerSeen = false, pushTarget = 0, enter = 0, frames = 0, spent = 0;
 
   const adapt = (delta: number) => {
     frames++;
@@ -367,6 +369,9 @@ totalEmissiveRadiance += vec3(1., .5, .1) * (1. - smoothstep(0., .07, edge)) * 1
       const t = -camera.position.z / ray.z;
       grains.uniforms.uPointer.value.copy(camera.position).addScaledVector(ray, t);
     }
+    // Ease the push in and out, so a lifted finger lets the grains settle back softly.
+    const push = grains.uniforms.uPush;
+    push.value += (pushTarget - push.value) * (1 - Math.exp(-delta * 6));
     grains.uniforms.uTime.value = time;
     grains.uniforms.uEnter.value = 1 - (1 - enter) ** 3;
     grains.uniforms.uPour.value = pour;
@@ -414,7 +419,8 @@ totalEmissiveRadiance += vec3(1., .5, .1) * (1. - smoothstep(0., .07, edge)) * 1
 
   return {
     render,
-    setPointer: (x, y) => { pointer.set(x, y); if (!pointerSeen) eased.copy(pointer); pointerSeen = true; },
+    setPointer: (x, y) => { pointer.set(x, y); if (!pointerSeen || pushTarget === 0) eased.copy(pointer); pointerSeen = true; pushTarget = 1; },
+    releasePointer: () => { pushTarget = 0; },
     dispose,
   };
 }

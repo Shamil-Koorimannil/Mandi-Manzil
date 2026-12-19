@@ -50,3 +50,15 @@
   .storefront img { transition: none; }
   .storefront:hover img { transform: none; }
 }
+
+/* Phones: the green opening fills the whole screen; the page continues on scroll. */
+@media (max-width: 767px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* A little extra so the torn edge sits just below the screen. */
+    min-height: calc(100vh + 3rem);
+    min-height: calc(100lvh + 3rem);
+  }
+}

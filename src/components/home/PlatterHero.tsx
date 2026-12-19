@@ -12,6 +12,8 @@ const featuredPlatters = DISHES.filter(({ id }) =>
 );
 
 const AUTO_ADVANCE_MS = 3000;
+const CATEGORY_LABEL = { classic: "Classic", specialty: "Specialty", fusion: "Fusion" } as const;
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export function PlatterHero({ story }: { story: React.ReactNode }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -30,12 +32,30 @@ export function PlatterHero({ story }: { story: React.ReactNode }) {
         <div className={styles.copySlot}>
         <div className={styles.heroCopy} data-hero-copy>
           <p className={`editorial-kicker ${styles.heroKicker}`}>The Feast Of Arabia</p>
-          <h1 id="home-hero-heading" aria-live="polite">{activeDish.name}</h1>
-          <p className={styles.heroIntro}>{activeDish.description}</p>
+          <h1 id="home-hero-heading" aria-live="polite">
+            {/* Keyed so the words rise in again each time the dish changes. */}
+            <span key={activeDish.id} className={styles.heroName}>
+              {activeDish.name.split(" ").map((word, index) => (
+                <span key={word} className={styles.word} style={{ animationDelay: `${index * 90}ms` }}>{word}</span>
+              ))}
+            </span>
+          </h1>
+          <p className={styles.dishMeta}>
+            <span>{CATEGORY_LABEL[activeDish.category]}</span>
+            {activeDish.servings.join(" \u00B7 ")}
+          </p>
+          <p key={`intro-${activeDish.id}`} className={styles.heroIntro}>{activeDish.description}</p>
 
           <div className={styles.heroActions}>
             <Link href="/branches" className={styles.heroOrder}>Find a branch</Link>
             <Link href="/menu" className={styles.textLink}>View menu</Link>
+          </div>
+
+          <div className={styles.counter} aria-hidden="true">
+            <span className={styles.counterNow}>{pad(activeIndex + 1)}</span>
+            <span>/ {pad(count)}</span>
+            {/* Fills over the auto-advance time, then the next dish arrives. */}
+            <i key={activeIndex} style={{ animationDuration: `${AUTO_ADVANCE_MS}ms` }} />
           </div>
 
           <div className={styles.orbitControls} aria-label="Featured platter controls">
@@ -64,6 +84,13 @@ export function PlatterHero({ story }: { story: React.ReactNode }) {
           event.currentTarget.style.removeProperty("--tilt-x");
           event.currentTarget.style.removeProperty("--tilt-y");
         }}>
+          <div key={`marquee-${activeDish.id}`} className={styles.marquee} aria-hidden="true">
+            <div>
+              {Array.from({ length: 2 }, (_, copy) => (
+                <span key={copy}>{`${activeDish.name} \u00B7 `.repeat(3)}</span>
+              ))}
+            </div>
+          </div>
           <div className={styles.platterAccents} aria-hidden="true"><span /><span /><span /></div>
           <div className={styles.orbitTrack} role="group" aria-label="Choose a featured mandi">
             {featuredPlatters.map((dish, index) => {

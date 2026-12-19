@@ -64,3 +64,12 @@
 }
 .storyPhoto img { object-fit: contain; }
 .firstStory h2, .firstStory + div h2 { font-size: clamp(1.65rem, 3vw, 2.6rem); }
+
+/* Phones: the green opening fills the whole screen (page padding above it is 7rem). */
+@media (max-width: 767px) {
+  .page > div > .hero {
+    min-height: calc(100vh - 4rem);
+    min-height: calc(100lvh - 4rem);
+    align-content: center;
+  }
+}

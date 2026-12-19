@@ -101,9 +101,20 @@ export function FeastIntro() {
         scene?.setPointer((e.clientX / window.innerWidth) * 2 - 1, 1 - (e.clientY / window.innerHeight) * 2);
       }
     };
+    // Phones: press and hold on the rice to push it away, like the mouse does on desktop.
+    // Passive listeners, so the page still scrolls under the finger.
+    const onTouch = (e: TouchEvent) => {
+      const touch = e.touches[0];
+      if (touch) scene?.setPointer((touch.clientX / window.innerWidth) * 2 - 1, 1 - (touch.clientY / window.innerHeight) * 2);
+    };
+    const onTouchEnd = (e: TouchEvent) => { if (!e.touches.length) scene?.releasePointer(); };
     const onLost = (e: Event) => { e.preventDefault(); fail(); };
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pointermove", onPointer, { passive: true });
+    root.addEventListener("touchstart", onTouch, { passive: true });
+    root.addEventListener("touchmove", onTouch, { passive: true });
+    root.addEventListener("touchend", onTouchEnd, { passive: true });
+    root.addEventListener("touchcancel", onTouchEnd, { passive: true });
     surface.addEventListener("webglcontextlost", onLost);
     sync();
 
@@ -128,6 +139,10 @@ export function FeastIntro() {
       observer.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pointermove", onPointer);
+      root.removeEventListener("touchstart", onTouch);
+      root.removeEventListener("touchmove", onTouch);
+      root.removeEventListener("touchend", onTouchEnd);
+      root.removeEventListener("touchcancel", onTouchEnd);
       surface.removeEventListener("webglcontextlost", onLost);
       scene?.dispose();
     };

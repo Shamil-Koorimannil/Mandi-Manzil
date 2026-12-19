@@ -47,7 +47,7 @@ export function MenuCollection({ preview = false }: { preview?: boolean }) {
               </div>
               <DishHeading>{dish.name}</DishHeading>
               <p>{dish.description}</p>
-              <p className={styles.servings}>{dish.servings.join(" � ")}</p>
+              <p className={styles.servings}>{dish.servings.join(" \u00B7 ")}</p>
               {preview && <Link href={`/menu#${dish.id}`} className={styles.dishLink}>View dish</Link>}
             </li>
           ))}
